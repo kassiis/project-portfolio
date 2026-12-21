@@ -1,0 +1,73 @@
+{
+  "owner": "kassiis",
+  "displayName": "Kassios Lionheart",
+  "projects": [
+    {
+      "name": "NetScope",
+      "repo": "netscope",
+      "category": "Networking",
+      "featured": true,
+      "language": "Go",
+      "description": "Lightweight, concurrent network discovery and TCP port scanning utility written in Go with bounded worker pools, context-aware cancellation, host discovery, safe banner collection, and JSON/CSV/TXT reporting.",
+      "highlights": [
+        "Bounded worker-pool TCP scanner with quick, full (1-1024), and custom port profiles",
+        "IPv4 single host, CIDR subnet, and IP range discovery with reverse DNS & ARP MAC lookup",
+        "Structured JSON, CSV, and TXT export with graceful SIGINT/SIGTERM cancellation"
+      ],
+      "tags": ["Go", "Networking", "TCP Scanner", "Host Discovery", "CLI", "CI"],
+      "url": "https://github.com/kassiis/netscope",
+      "docsUrl": "projects/NetScope.md",
+      "updatedAt": "2026-12-21"
+    },
+    {
+      "name": "PassGuard",
+      "repo": "passguard-service",
+      "category": "Cybersecurity",
+      "featured": true,
+      "language": "Python",
+      "description": "Modular password security microservice and REST API providing entropy analysis, CSPRNG password & EFF Diceware generation, RFC 6238 TOTP 2FA, Argon2id hashing, and HIBP k-anonymity breach screening.",
+      "highlights": [
+        "Dual naive & dynamic-programming effective entropy evaluation against pattern/dictionary attacks",
+        "RFC 6238 TOTP & RFC 4226 HOTP with replay protection and otpauth:// provisioning URIs",
+        "HIBP k-anonymity 5-char SHA-1 prefix screening and OWASP-aligned Argon2id hashing"
+      ],
+      "tags": ["Python", "Flask", "Argon2id", "TOTP", "Cybersecurity", "REST API"],
+      "url": "https://github.com/kassiis/passguard-service",
+      "docsUrl": "projects/Passguard.md",
+      "updatedAt": "2026-11-20"
+    },
+    {
+      "name": "Algerian Web Scraper & Crawler",
+      "repo": "dz-web-scraper",
+      "category": "Automation",
+      "featured": true,
+      "language": "Python",
+      "description": "High-performance Python data extraction engine and autonomous crawler powered by Scrapling, featuring cycle detection, structured table parsing, and .dz ccTLD, DNS, and telephony verification.",
+      "highlights": [
+        "Domain-bounded multi-page crawling with depth limits, politeness delays, and cycle prevention",
+        "CSS & XPath extraction with structured JSON, Markdown, and text serialization",
+        "Algerian .dz DNS record verification (NS, MX, PTR) and registry/number validation"
+      ],
+      "tags": ["Python", "Scrapling", "Web Crawling", "DNS", "Automation", "CLI"],
+      "url": "https://github.com/kassiis/dz-web-scraper",
+      "docsUrl": "projects/DZ-Web-Scraper.md",
+      "updatedAt": "2026-11-25"
+    },
+    {
+      "name": "Fq — Finite Field Polynomials",
+      "repo": "Fq",
+      "category": "Cryptography",
+      "featured": false,
+      "language": "Python",
+      "description": "Practical implementation of finite field polynomials (Fq) in Python exploring algebraic structures and their foundational role in modern cryptography.",
+      "highlights": [
+        "Finite field polynomial construction and arithmetic operations",
+        "Focused on cryptographic foundations and educational clarity"
+      ],
+      "tags": ["Python", "HTML", "Cryptography", "Finite Fields"],
+      "url": "https://github.com/kassiis/Fq",
+      "docsUrl": "projects/Fq.md",
+      "updatedAt": "2025-11-16"
+    }
+  ]
+}
