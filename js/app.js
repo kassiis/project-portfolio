@@ -29,6 +29,28 @@
         updatedAt: "2026-12-21"
       },
       {
+        "name": "DocInspecter",
+        "repo": "docinspecter",
+        "category": "Cybersecurity",
+        "featured": false,
+        "language": "Python",
+        "description": "Offline Windows utility that flags concealed PDF text and possible prompt injection with page numbers and excerpts.",
+        "highlights": [
+          "Checks text size, fill color, rendering mode and page bounds",
+          "Flags instruction-like wording and selected PDF actions",
+          "Beta for trusted samples only. The parser runs with user permissions."
+        ],
+        "tags": [
+          "Python",
+          "Windows",
+          "PDF",
+          "Tkinter"
+        ],
+        "url": "https://github.com/kassiis/docinspecter",
+        "docsUrl": "projects/DocInspecter.md",
+        "updatedAt": "2026-12-26"
+      },
+      {
         name: "PassGuard",
         repo: "passguard-service",
         category: "Cybersecurity",

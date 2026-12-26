@@ -17,6 +17,7 @@ The projects are organized below by domain. Click on any project name to explore
 
 | Project | Description | Documentation | Source Code |
 |---|---|---|---|
+| **DocInspecter** | Offline Windows utility that flags concealed PDF text and possible prompt injection with page numbers and excerpts. | [View Project Overview](projects/DocInspecter.md) | [Public](https://github.com/kassiis/docinspecter) |
 | **NetScope** *(Featured)* | Lightweight, concurrent network discovery and TCP port scanning utility written in Go with bounded worker pools, host discovery, and JSON/CSV/TXT reporting. | [View Project Overview](projects/NetScope.md) | [Public](https://github.com/kassiis/netscope) |
 | **PassGuard** | Modular password security microservice providing entropy analysis, CSPRNG generation, RFC 6238 TOTP 2FA, Argon2id hashing, and k-anonymity breach verification. | [View Project Overview](projects/Passguard.md) | [Public](https://github.com/kassiis/passguard-service) |
 | **SEC_LAB Telemetry** | Lightweight, zero-dependency Go daemon and web dashboard for real-time Linux kernel metric collection and in-memory time-series buffering in lab environments. | [View Project Overview](projects/SEC-LAB.md) | `Private` |
@@ -55,6 +56,7 @@ The projects are organized below by domain. Click on any project name to explore
 
 | Project | Primary Technologies | Core Focus Area |
 |---|---|---|
+| **DocInspecter** | Python, Tkinter, pypdf, Windows Job Objects | PDF inspection and prompt injection indicators |
 | **NetScope** | Go (1.22+), TCP/IP, JSON/CSV/TXT | Network Discovery & Concurrent Port Scanning |
 | **PassGuard** | Python 3, Flask, Argon2, PyOTP, Requests | Cryptography & Security Microservices |
 | **Fq (Finite Fields)** | Python, HTML5 | Finite Field Polynomials & Cryptography |
