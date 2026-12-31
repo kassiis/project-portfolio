@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" width="800" height="680">
+<title>the map of my world</title>
+<defs>
+<radialGradient id="vellum" r="70%"><stop stop-color="#f7e7b9"/><stop offset=".7" stop-color="#dfbf83"/><stop offset=".93" stop-color="#b28046"/><stop offset="1" stop-color="#6f3e23"/></radialGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".34" numOctaves="4" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="stain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".012" numOctaves="5" seed="4"/><feColorMatrix values="0 0 0 0 .27 0 0 0 0 .095 0 0 0 0 .02 0 0 0 1.45 -.54"/></filter>
+<g id="corner" fill="none" stroke="#522619" stroke-width="2">
+<path d="M15 107Q55 99 38 71T81 41Q98 46 111 15M25 81Q73 69 74 25M11 61L61 11M21 69L69 21"/>
+<path fill="#752c23" d="M24 24L59 27Q36 35 27 59ZM40 40Q70 28 60 48Q57 58 40 40Z"/>
+<path d="M78 32Q107 25 128 39Q97 40 78 32M32 78Q25 107 39 128Q40 97 32 78" fill="#72512c"/>
+</g>
+<g id="diamond" fill="#6f241d" stroke="#492914"><path d="M-40 0L-12 -3L0-12L12-3L40 0L12 3L0 12L-12 3Z"/><path d="M-5 0L0-6L5 0L0 6Z" fill="#f4cf72"/></g>
+<clipPath id="inside"><rect x="29" y="29" width="742" height="622"/></clipPath>
+<g id="terrain" stroke="#4b3021" stroke-width="2.1" stroke-linejoin="round">
+  <path fill="#577975" d="M94-4L118 21 164 28 183 39 206 30 252 37 273 59 292 64 299 41 321 38 353 14 396 3 469 17 499 12 548 30 567 27 548 9 568-4ZM159 48l18 3-5 15-12-6ZM194 51l16-8 6 11-14 9ZM311 56l17-15 9 7-7 17-20 3ZM360 66l14-13 9 4-8 12-18 7ZM412 21l29 4 12 10-21-4-18 4ZM477 45l16-13 18 16 10 3-3 9-25-5ZM175 685l12-32 21 6 9-20 32 3 15 14 10-13 14 23-8 19ZM314 636l21-20 28 4 29 17-4 12-40-17ZM321 669l19-18 36 10 1 14-32-8ZM435 684l17-24 34-9 23 9 24-1 14 24ZM438 634l18-12 11 5 38-6 13 8 30 2 19 15-5 31-21-26-42-10-30-4-26 9ZM577 645l12-14 7 18-7 7Z"/>
+  <path fill="#c7a36c" d="M-5 112l34 8 7 21 21-15 7-31 21-12 12 9-6 34 16 8 23-11-4 45-14 12-5 26-41 38-28 40 15 43 20-12 16 7 7 36-29 44-22-6-17 15-35-15ZM803 147l-34 18-28-14-24 8-14-19-32 12-18 32-14 9 6 40-1 36 14 7 18-5 14 24-4 23 23 11 16 34 18 14 25-8 10 8 26-11ZM198 149l19-14-3-21 42-14 11-11 15 7-47 28-6 24-15-4 6 11ZM187 193l11-11-5-18 27-5-3 25 31 13-8 8-26-6-18 5ZM18 458l24 9 9 23 22 5-10 11-26-5-10-24ZM82 531l13-10 25 12-7 12 10 15-24-5-8 20-3-31Z"/>
+  <path fill="#c99035" d="M412 119l8-11-1-15 52-16-6 30-17 1-8 9ZM411 199l18-35 17-9 55-1 30-9 17-17 10 3-7 11 12-1 7 27 30 6 7 14 11-4-9 34-15 12 12 3-26 15-8-5-48 24-54-6-18-30Z"/>
+  <path fill="#936275" d="M339 253l18-7 9-21 11 1 8-18 14-3 7-15 5 9 30-4 19 10 30 3 4 16-12 17 25 14 17 12 14 11-2 17-10 4-21 15-25 4-13 11-36 3 8-22-7-9-26 8-9 16-13-8-7 6-19-15-10-1 2-21-11-11Z"/>
+  <path fill="#bc6350" d="M431 332l36-3 13-11 25-4 21-15 10-4 6 11 11 4-6 39 4 6-9 35-18 2-12 14-15-4-14 11 2 16-12 15-31 10-14 13-39 8 9-11-8-8 6-40 12-16 11 1-6-16 6-43ZM370 414l6-15-3-10 12-23 7 6-5 28-8 17ZM494 424l4-12 12 7-3 11-13 1Z"/>
+  <path fill="#85804c" d="M236 385l5-23 17-9 23-3 17 14-15 9-15 18-12-17ZM601 407l13 5 14-11 2 16 22 4 7 26-11 23-8-17-24-3-11 17 2-28-10-11ZM554 462l16-18 9 9-13 14ZM651 390l8-13 13 21-17-1ZM592 523l13-24 9 23ZM635 520l9-21 9 13-4 10Z"/>
+  </g>
+<filter id="rough"><feTurbulence baseFrequency=".075" numOctaves="4" result="f"/><feDisplacementMap in="SourceGraphic" in2="f" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="wave" width="60" height="23" patternUnits="userSpaceOnUse"><path d="M1 7q7 5 14 0t15 0M30 19q6 4 11 0t11 0" fill="none" stroke="#625238" stroke-width="1"/></pattern>
+<g id="peak" stroke="#493023" stroke-linejoin="round" fill="#edd69d"><path d="M-23 7L-14-3 -11-4 -3-22 3-16 11-2 15-1 22 7 -2 4Z"/><path fill="#60412b" d="M-3-22L-5-8 0-11 -2-2 4-5 10 3 0 3 -19 6 -13-1 -10-2Z"/><path d="M3-12L12 2M3-7L8 1M-20 11L-8 9" fill="none"/></g>
+<g id="pine" stroke="#44341d"><path d="M0 0V-8"/><path fill="#53572d" d="M0-24L-5-14H-3L-8-8H-5L-10-4H9L5-8H7L3-14H5Z"/></g>
+<g id="wood"><use href="#pine" transform="translate(0 0) scale(.8)"/><use href="#pine" transform="translate(14 4) scale(.8)"/><use href="#pine" transform="translate(28 0) scale(.8)"/><use href="#pine" transform="translate(42 4) scale(.8)"/><use href="#pine" transform="translate(56 0) scale(.8)"/><use href="#pine" transform="translate(-7 15) scale(.8)"/><use href="#pine" transform="translate(7 11) scale(.8)"/><use href="#pine" transform="translate(21 15) scale(.8)"/><use href="#pine" transform="translate(35 11) scale(.8)"/><use href="#pine" transform="translate(49 15) scale(.8)"/><use href="#pine" transform="translate(-7 22) scale(.8)"/><use href="#pine" transform="translate(7 26) scale(.8)"/><use href="#pine" transform="translate(21 22) scale(.8)"/></g>
+<g id="ship" stroke="#50301b" stroke-width="2"><path d="M-25 5L28 0 15 13H-15Z" fill="#693923"/><path d="M-4 6V-42M14 0V-31"/><path d="M-6-34Q-11-13-25-3L-6-5ZM-1-32Q20-19 10-6L0-4ZM15-25L30-6 15-5Z" fill="#fce8bb"/><path d="M-4-42L-19-39-4-35Z" fill="#802b21"/></g>
+</defs>
+<rect width="800" height="680" fill="url(#vellum)"/>
+<g clip-path="url(#inside)"><rect width="800" height="680" fill="url(#wave)" opacity=".37"/>
+<g stroke="#795125" opacity=".33"><path d="M-950 0H950" transform="translate(668 124) rotate(0)"/><path d="M-950 0H950" transform="translate(668 124) rotate(15)"/><path d="M-950 0H950" transform="translate(668 124) rotate(30)"/><path d="M-950 0H950" transform="translate(668 124) rotate(45)"/><path d="M-950 0H950" transform="translate(668 124) rotate(60)"/><path d="M-950 0H950" transform="translate(668 124) rotate(75)"/><path d="M-950 0H950" transform="translate(668 124) rotate(90)"/><path d="M-950 0H950" transform="translate(668 124) rotate(105)"/><path d="M-950 0H950" transform="translate(668 124) rotate(120)"/><path d="M-950 0H950" transform="translate(668 124) rotate(135)"/><path d="M-950 0H950" transform="translate(668 124) rotate(150)"/><path d="M-950 0H950" transform="translate(668 124) rotate(165)"/></g>
+<g filter="url(#rough)"><use href="#terrain" opacity=".25" transform="translate(-14 -12) scale(1.035)"/><use href="#terrain"/></g>
+<use href="#peak" transform="translate(32 245) scale(1)"/>
+<use href="#peak" transform="translate(47 221) scale(1.22)"/>
+<use href="#peak" transform="translate(64 234) scale(.8)"/>
+<use href="#peak" transform="translate(198 190) scale(.55)"/>
+<use href="#peak" transform="translate(391 250) scale(.95)"/>
+<use href="#peak" transform="translate(410 231) scale(1.15)"/>
+<use href="#peak" transform="translate(436 235) scale(.8)"/>
+<use href="#peak" transform="translate(458 225) scale(.7)"/>
+<use href="#peak" transform="translate(455 263) scale(1)"/>
+<use href="#peak" transform="translate(476 279) scale(.81)"/>
+<use href="#peak" transform="translate(503 283) scale(.72)"/>
+<use href="#peak" transform="translate(489 182) scale(.6)"/>
+<use href="#peak" transform="translate(504 178) scale(.8)"/>
+<use href="#peak" transform="translate(524 169) scale(.85)"/>
+<use href="#peak" transform="translate(446 391) scale(.83)"/>
+<use href="#peak" transform="translate(465 378) scale(1)"/>
+<use href="#peak" transform="translate(481 385) scale(.6)"/>
+<use href="#peak" transform="translate(681 238) scale(1)"/>
+<use href="#peak" transform="translate(707 222) scale(1.35)"/>
+<use href="#peak" transform="translate(724 241) scale(.85)"/>
+<use href="#peak" transform="translate(742 213) scale(.95)"/>
+<use href="#peak" transform="translate(748 262) scale(1.2)"/>
+<use href="#peak" transform="translate(723 278) scale(.76)"/>
+<use href="#peak" transform="translate(617 442) scale(.6)"/>
+<use href="#wood" transform="translate(64 165) scale(.7)"/>
+<use href="#wood" transform="translate(375 279) scale(.7)"/>
+<use href="#wood" transform="translate(518 206) scale(.85)"/>
+<use href="#wood" transform="translate(451 354) scale(.6)"/>
+<use href="#wood" transform="translate(486 365) scale(.6)"/>
+<use href="#wood" transform="translate(420 431) scale(.7)"/>
+<use href="#wood" transform="translate(707 311) scale(.87)"/>
+<use href="#wood" transform="translate(665 192) scale(.6)"/>
+<use href="#wood" transform="translate(248 366) scale(.43)"/>
+<use href="#ship" transform="translate(195 301) scale(.95)"/>
+<use href="#ship" transform="translate(323 477) scale(.66)"/>
+<use href="#ship" transform="translate(613 333) scale(.7)"/>
+<g transform="translate(668 124)" stroke="#4f2d1c" fill="none"><circle r="52"/><circle r="48" stroke-width="2"/><circle r="41" stroke-dasharray="1 4" stroke-width="5"/>
+<g transform="rotate(0) scale(1)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><g transform="rotate(45) scale(0.62)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><g transform="rotate(90) scale(1)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><g transform="rotate(135) scale(0.62)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><g transform="rotate(180) scale(1)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><g transform="rotate(225) scale(0.62)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><g transform="rotate(270) scale(1)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><g transform="rotate(315) scale(0.62)"><path d="M-9-9L0-68 9-9 0 0Z" fill="#f1d491"/><path d="M0 0V-68L9-9Z" fill="#7d2d22"/></g><circle r="7" fill="#c89444"/></g>
+<text x="668" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#482613">N</text>
+<path id="sea" d="M156 554Q390 604 618 536" fill="none"/>
+<text fill="#4d3721" font-size="24" letter-spacing="5" font-style="italic" font-family="Georgia,serif"><textPath href="#sea" startOffset="50%" text-anchor="middle">Southern Ocean</textPath></text></g>
+<rect width="800" height="680" filter="url(#stain)" opacity=".42"/>
+<rect width="800" height="680" filter="url(#grain)" opacity=".21" style="mix-blend-mode:multiply"/>
+<g fill="none" stroke="#55301a"><rect x="9" y="9" width="782" height="662" stroke-width="4"/><rect x="15" y="15" width="770" height="650"/><rect x="23" y="23" width="754" height="634" stroke-width="2"/><rect x="29" y="29" width="742" height="622"/></g>
+<use href="#corner"/><use href="#corner" transform="translate(800) scale(-1 1)"/><use href="#corner" transform="translate(0 680) scale(1 -1)"/><use href="#corner" transform="translate(800 680) scale(-1)"/>
+<use href="#diamond" transform="translate(400 21)"/><use href="#diamond" transform="translate(400 659)"/>
+</svg>

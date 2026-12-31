@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kassios Lionheart · Systems, networking &amp; defensive security</title>
+<meta name="description" content="Cybersecurity student building Go and Python tools. Explore PDF inspection, network reports and API projects with real examples.">
+<meta property="og:title" content="Kassios Lionheart · Developer portfolio">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Go and Python projects, small experiments and the stories behind them.">
+<meta property="og:url" content="https://kassiis.github.io/project-portfolio/">
+<meta property="og:image" content="https://kassiis.github.io/project-portfolio/assets/images/lionheart-banner.png">
+<link rel="icon" href="assets/images/kassiis.png"><link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/notebook.css">
+<script src="js/app.js" defer></script><script src="js/notebook.js" defer></script></head>
+<body><a class="skip" href="#featured">Skip to projects</a>
+<nav><a class="mark" href="#about"><img alt="" src="assets/images/kassiis.png">@kassiis</a>
+<a href="#featured">Work</a><a href="private.html">Private projects</a><a href="#terminal" class="terminal-link" hidden>Terminal</a><a href="#notes">Lab notes</a><a href="#story">About</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="about"><div><small>Software developer &nbsp; / &nbsp; Cybersecurity student</small>
+<h1>Kassios<br>Lionheart<span>.</span></h1>
+<p>I build tools in Go and Python to see what’s going on inside systems, networks and files. My specialty is defensive security.</p>
+<a class="cta" href="#featured">Explore my work ↓</a> <a href="resume.html">Résumé ↗</a></div>
+<aside><div class="portrait"><img src="assets/images/kassiis.png" alt="Kassios Lionheart’s black and red lion"><span class="embers" aria-hidden="true"></span></div>
+<button id="motion" type="button" hidden>Pause motion</button></aside></section>
+<section id="featured"><small>01 / Project notebook</small><h2>Selected work</h2>
+<div id="filters" role="group" aria-label="Filter all projects" hidden>{{filters}}</div>
+<div class="grid">{{featured}}</div></section>
+<section id="projects"><small>02 / On the side</small><h2>Experiments &amp; coursework</h2>
+<div class="grid">{{more}}</div></section>
+<a class="spotlight" href="private.html"><span><small>Inside the private repos</small><strong>Replay a telemetry test, open a chapter and compare six clustering methods.</strong></span><span aria-hidden="true">↗</span></a>
+<section id="terminal" hidden><small>Interactive tour</small><h2>Take a shortcut</h2>
+<p>Type a command or tap one below. This little terminal only explores the portfolio.</p>
+<div class="console">
+<div class="titlebar"><span aria-hidden="true">● ● ●</span> kassiis / portfolio</div>
+<div id="history" role="log" aria-label="Terminal responses" tabindex="0"></div>
+<form id="prompt"><label for="command">kassiis:~$</label>
+<input id="command" maxlength="48" placeholder="try help" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button type="submit">Run ↵</button></form></div>
+<div id="shortcuts" role="group" aria-label="Run a command"></div></section>
+<section id="skills"><small>03 / Toolkit</small><h2>What I use</h2>
+<p><b>Go</b> for concurrent work and network reports. <b>Python</b> for Flask APIs, document inspection and data extraction. <b>JavaScript, HTML and CSS</b> for the page you’re reading.</p>
+<p>I check my work with Go tests, pytest and unittest. I’m currently exploring dependency graphs in Blood.</p></section>
+<section id="notes"><small>04 / Field notes</small><h2>Lab Notes</h2>
+<details><summary>01 &nbsp; The line a PDF never drew</summary>
+<p>My sample PDF has two lines. Open it in a viewer and you’ll see one. A text extractor can read both because the second line uses rendering mode 3, which leaves the letters unpainted.</p>
+<p>That’s also how a searchable scan can keep its original appearance. If I flagged every invisible line as dangerous, a perfectly ordinary scanned page could set off the alarm. So I show the page, the wording and the rendering clue together. The reader gets to judge the context.</p>
+<a href="#DocInspecter">Compare the two views ↑</a></details>
+<details><summary>02 &nbsp; The request that failed still counted</summary>
+<p>Imagine a tool with one request left today. It sends the request and the connection drops before a response arrives. Did the provider do the work? From here, I can’t tell.</p>
+<p>KeyProxy records the attempt before forwarding. That means a failure can use the last slot. I accepted that trade-off because a tool that retries automatically could otherwise send a string of requests while its counter stayed at zero.</p>
+<a href="#KeyProxy">Follow a request ↑</a></details>
+<details><summary>03 &nbsp; Seven readings, four slots</summary>
+<p>Picture four slots filled with readings 1, 2, 3 and 4. Reading 5 replaces the first one. The physical order is now 5, 2, 3, 4. Plot that directly and the graph runs backward for a step.</p>
+<p>The trick is to start reading at the oldest remaining entry. After seven writes, I expect 4, 5, 6, 7. Checking that sequence catches a mistake that a simple count of four would miss.</p>
+<a href="private.html#lab">Replay the test ↗</a></details></section>
+<section id="story"><small>05 / My journey</small><h2>Beyond the Code</h2>
+<div class="journey"><div><p>I’m Kassios, a cybersecurity student and software developer. I like finding the small detail that explains a big surprise. How can a page look blank and still have something to say?</p>
+</div>
+<ol><li><strong>Foundations</strong>Exploring polynomial arithmetic in <a href="#Fq">Fq</a>.</li>
+<li><strong>Practical tools</strong>Turning tables into reusable data with <a href="#DZ-Web-Scraper">Python</a>.</li>
+<li><strong>Defensive security</strong>Making hidden PDF text visible in <a href="#DocInspecter">DocInspecter</a>.</li>
+<li><strong>Systems</strong>Keeping telemetry history bounded in <a href="private.html#lab">Go</a>.</li>
+<li><strong>Exploring now</strong>Working out which task can start next in <a href="#Blood-playground">Blood</a>.</li></ol></div></section>
+<section id="contact"><small>06 / Contact</small><h2>What are you building?</h2>
+<p>Have an idea for a tool, a question about a project or an opportunity to collaborate?</p>
+<a class="cta" href="mailto:kassioslionheart@gmail.com">Email Kassios ↗</a> <a href="https://github.com/kassiis">GitHub ↗</a></section>
+<section id="klodios" aria-label="Klodios">
+  <figure><figcaption>the map of my world</figcaption>
+    <a href="assets/images/klodios-atlas.svg" aria-label="Open the map of my world"><img src="assets/images/klodios-atlas.svg" alt="the map of my world" width="800" height="680" loading="lazy"></a>
+  </figure>
+  <figure><figcaption>the Lionheart bloodline</figcaption>
+    <a href="assets/images/lionheart-tree.svg" aria-label="Open the Lionheart bloodline"><img src="assets/images/lionheart-tree.svg" alt="the Lionheart bloodline" width="800" height="680" loading="lazy"></a>
+  </figure>
+</section>
+</main><footer>Kassios Lionheart &nbsp; · &nbsp; <a href="#about">Back to top ↑</a></footer></body></html>

@@ -2,12 +2,18 @@
 
 # Project Portfolio — Kassios Lionheart (`@kassiis`)
 
-Welcome to the central project portfolio of **Kassios Lionheart** ([`@kassiis`](https://github.com/kassiis)). This repository provides high-level architectural overviews, technical capabilities, and technology stacks for a collection of software systems spanning **cybersecurity**, **networking**, **systems telemetry**, **machine learning**, **web automation**, and **business applications**.
+I’m a cybersecurity student building Go and Python tools for systems, networking and defensive security. I also experiment with new languages when a small project catches my eye.
 
-> **Note on Source Code Access**  
-> Public repositories link directly to their source code on GitHub. Proprietary and private development work is maintained in private repositories; this portfolio provides sanitized, public-facing architectural documentation without exposing private codebases, internal configurations, or credentials.
+**[Explore the demos and case studies](https://kassiis.github.io/project-portfolio/)** · [Résumé](https://kassiis.github.io/project-portfolio/resume.html)
 
----
+## Start here
+
+- [NetScope](https://kassiis.github.io/project-portfolio/#NetScope) · [netscope](https://github.com/kassiis/netscope) — What did my network check actually find?
+- [DocInspecter](https://kassiis.github.io/project-portfolio/#DocInspecter) · [docinspecter](https://github.com/kassiis/docinspecter) — What if the PDF says more than it shows?
+- [PassGuard](https://kassiis.github.io/project-portfolio/#Passguard) · [passguard-service](https://github.com/kassiis/passguard-service) — Why does MoonClub7 get a low score?
+- [KeyProxy](https://kassiis.github.io/project-portfolio/#KeyProxy) · [KeyProxy](https://github.com/kassiis/KeyProxy) — Can a tool use an API without getting my key?
+- [DZ Web Scraper](https://kassiis.github.io/project-portfolio/#DZ-Web-Scraper) · [dz-web-scraper](https://github.com/kassiis/dz-web-scraper) — From a club timetable to two records
+- [Blood-playground](https://kassiis.github.io/project-portfolio/#Blood-playground) · [Blood-playground](https://github.com/kassiis/Blood-playground) — Which task can I start next?
 
 ## Project Index
 
@@ -71,3 +77,7 @@ The projects are organized below by domain. Click on any project name to explore
 ---
 
 *Maintained by [@kassiis](https://github.com/kassiis). All documentation is curated for public reference.*
+
+## Updating the site
+
+Edit the curated entries in `data/projects.json` and run `python build.py` to regenerate the homepage and résumé. The demo field contains trusted HTML. Review it manually and use fictional examples. The site works offline, including all case studies. The full project index above includes write-ups for private work.

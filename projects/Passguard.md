@@ -1,8 +1,6 @@
 # PassGuard
 
-**GitHub Repository:** `kassiis/passguard` 
-**Source code:** Private repository  
-**public code:** 'https://github.com/kassiis/passguard-service'
+[Public source and setup](https://github.com/kassiis/passguard-service) · [Case study](https://kassiis.github.io/project-portfolio/#Passguard)
 
 **Project Category:** Cybersecurity & Security Microservices  
 **Development Status:** Active / Feature-Complete Prototype  

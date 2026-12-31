@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kassios Lionheart · Résumé</title><style>
+body{max-width:44rem;margin:4vw auto;padding:1rem;font:16px/1.45 system-ui;color:#192338}h1{font-size:2.5em;margin-bottom:0}h2{font-size:1.1em;margin-bottom:0}p{margin:.4em 0 1em}a{color:#13655d;overflow-wrap:anywhere}h3{border-top:1px solid;padding-top:1em}
+@media print{body{margin:0;font-size:10.5pt}button{display:none}@page{margin:16mm}}</style></head>
+<body><button onclick="window.print()">Print or save as PDF</button>
+<h1>Kassios Lionheart</h1><p>Software developer · Cybersecurity student</p>
+<a href="mailto:kassioslionheart@gmail.com">kassioslionheart@gmail.com</a> · <a href="https://github.com/kassiis">github.com/kassiis</a> · <a href="https://kassiis.github.io/project-portfolio/">Portfolio</a>
+<h3>Focus</h3><p>Systems, networking and defensive security. I build local tools that surface evidence people can inspect, from network reports to page-level PDF findings.</p>
+<h3>Selected projects</h3>{{work}}
+<h3>Technical skills</h3><p>Go, Python, Flask, SQLite, Tkinter, TCP/IP, REST APIs, Git, Go testing, pytest, HTML, CSS and JavaScript.</p></body></html>

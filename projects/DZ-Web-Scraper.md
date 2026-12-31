@@ -1,7 +1,7 @@
 # Algerian Web Scraper & Crawler
 
-**GitHub Repository:** `kassiis/dz-web-scraper`  
-**Source code:** Private repository  
+**GitHub Repository:** [`kassiis/dz-web-scraper`](https://github.com/kassiis/dz-web-scraper)  
+**Source code:** [Public repository](https://github.com/kassiis/dz-web-scraper)  
 **Project Category:** Automation & Web Scraping  
 **Development Status:** Active / Production-Ready Utility  
 

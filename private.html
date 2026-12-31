@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private projects · Kassios Lionheart</title>
+<meta name="description" content="Explore SEC_LAB’s rolling history test, a Novelis chapter preview and results from a six-method clustering study.">
+<meta property="og:image" content="https://kassiis.github.io/project-portfolio/assets/images/lionheart-banner.png">
+<link rel="icon" href="assets/images/kassiis.png">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/history-demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to examples</a>
+<nav><a class="mark" href="index.html"><img src="assets/images/kassiis.png" alt="">@kassiis</a>
+<a href="index.html#featured">Work</a><a href="private.html" aria-current="page">Private projects</a><a href="index.html#skills">Skills</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="about" class="private-intro">
+<div><small>Project notebook &nbsp; / &nbsp; Behind the scenes</small>
+<h1>Private<br>projects<span>.</span></h1>
+<p>Three things I’ve built and studied away from my public repos. Try a test case, read a little fiction and see what the numbers say.</p>
+<div class="jump"><a href="#lab">SEC_LAB ↓</a><a href="#reader">Novelis ↓</a><a href="#study">Clustering ↓</a></div></div>
+<aside><img src="assets/images/kassiis.png" alt="Kassios Lionheart’s red and black lion"></aside>
+</section>
+<section id="lab" class="case">
+<div><small>01 / Go · Linux telemetry</small>
+<h2>SEC_LAB</h2>
+<h4>How do I keep a dashboard from storing every sample forever?</h4>
+<p>I gave the history buffer a fixed number of slots. Once they fill up, each new reading replaces the oldest. Readers still see the samples in time order.</p>
+<p><b>Six Go tests passed</b> in a fresh local run. They covered insertion, eviction, recent readings, time filtering, clearing the history and concurrent access.</p>
+<details><summary>What the eviction test checked</summary><p>The test inserts seven synthetic readings one minute apart. With capacity set to four, the history must return readings 4, 5, 6 and 7 in order. This check covers the buffer, independent of the live collectors.</p></details></div>
+<figure class="replay">
+<small>Test replay &nbsp; / &nbsp; 4 slots</small>
+<div class="slots" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span></div>
+<div class="axis">Oldest <span>Newest →</span></div>
+<p id="reading" aria-live="polite">7 samples added. Retained 4, 5, 6, 7.</p>
+<div id="controls" hidden><button id="add">Add sample</button><button id="restart">Reset</button></div>
+<figcaption>Interactive illustration of the test inputs. No live device data.</figcaption>
+</figure>
+</section>
+<section id="reader" class="case">
+<div><small>02 / JavaScript · Reading tools</small>
+<h2>Novelis</h2>
+<h4>One more chapter?</h4>
+<p>Writing fiction made me want a reader that keeps the story in view. I put chapter navigation, text size, typeface and four themes in a single toolbar.</p>
+<p>In the first chapter, the previous button stays disabled while the next chapter is available. The reader splits the sample into three paragraphs.</p>
+<details><summary>How I made the preview</summary><p>I isolated the reading view, fixed missing markup and CSS delimiters in a temporary copy, and supplied fictional chapter data in memory. This preview only demonstrates the reader interface.</p></details></div>
+<figure><a href="assets/images/novelis.png"><img loading="lazy" src="assets/images/novelis.png" width="1200" height="780" alt="The Borrowed Star in dark mode with a chapter selector, four theme swatches, and text size set to 18 pixels"></a>
+<figcaption>Isolated reader preview · Fictional chapter · <a href="assets/images/novelis.png">Full size ↗</a></figcaption></figure>
+</section>
+<section id="study" class="case">
+<div><small>03 / Python · Machine learning</small>
+<h2>Clustering</h2>
+<h4>How close were the top four?</h4>
+<p>I ran six clustering methods on the same standardized features from scikit-learn’s breast cancer dataset. The silhouette score compares how close a point is to its own group versus nearby groups.</p>
+<p>K-Means scored <b>0.3434</b>. Spectral clustering scored <b>0.3367</b>. Only 0.0067 separated the top four on this measure. DBSCAN had no valid score in this run, so its bar is missing.</p>
+<details><summary>See all six notebook results</summary>
+<table><caption>Silhouette score · saved run</caption><thead><tr><th>Method</th><th>Score</th></tr></thead>
+<tbody><tr><td>K-Means</td><td>0.343382</td></tr><tr><td>FCM</td><td>0.339971</td></tr><tr><td>Hierarchical</td><td>0.339385</td></tr><tr><td>Spectral</td><td>0.336653</td></tr><tr><td>GMM</td><td>0.121161</td></tr><tr><td>DBSCAN</td><td>Unavailable</td></tr></tbody></table>
+<p>This classroom comparison measures cluster separation. It says nothing about diagnostic accuracy.</p></details></div>
+<figure><a href="assets/images/clusters.png"><img loading="lazy" width="680" height="490" src="assets/images/clusters.png" alt="Notebook bar chart with four silhouette scores near 0.34, GMM near 0.12 and no DBSCAN bar"></a>
+<figcaption>Original plot from the saved notebook · <a href="assets/images/clusters.png">Full size ↗</a></figcaption></figure>
+</section>
+<section id="contact"><small>04 / Contact</small><h2>Curious about a detail?</h2>
+<p>I’m happy to talk through a design choice or a test case while keeping the code private.</p>
+<a class="cta" href="mailto:kassioslionheart@gmail.com">Email Kassios ↗</a> <a href="index.html#featured">Public projects →</a></section>
+</main><footer>Kassios Lionheart · <a href="#about">Back to top ↑</a></footer>
+</body></html>

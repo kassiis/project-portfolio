@@ -1,287 +1,169 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kassios Lionheart (@kassiis) — Software Developer &amp; Cybersecurity Portfolio</title>
-  <meta name="description" content="Developer portfolio of Kassios Lionheart (@kassiis): Go, Python, network diagnostics, cybersecurity utilities, and automation tools including NetScope and PassGuard.">
-  <meta name="theme-color" content="#0b0f17">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kassios Lionheart · Systems, networking &amp; defensive security</title>
+<meta name="description" content="Cybersecurity student building Go and Python tools. Explore PDF inspection, network reports and API projects with real examples.">
+<meta property="og:title" content="Kassios Lionheart · Developer portfolio">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Go and Python projects, small experiments and the stories behind them.">
+<meta property="og:url" content="https://kassiis.github.io/project-portfolio/">
+<meta property="og:image" content="https://kassiis.github.io/project-portfolio/assets/images/lionheart-banner.png">
+<link rel="icon" href="assets/images/kassiis.png"><link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/notebook.css">
+<script src="js/app.js" defer></script><script src="js/notebook.js" defer></script></head>
+<body><a class="skip" href="#featured">Skip to projects</a>
+<nav><a class="mark" href="#about"><img alt="" src="assets/images/kassiis.png">@kassiis</a>
+<a href="#featured">Work</a><a href="private.html">Private projects</a><a href="#terminal" class="terminal-link" hidden>Terminal</a><a href="#notes">Lab notes</a><a href="#story">About</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="about"><div><small>Software developer &nbsp; / &nbsp; Cybersecurity student</small>
+<h1>Kassios<br>Lionheart<span>.</span></h1>
+<p>I build tools in Go and Python to see what’s going on inside systems, networks and files. My specialty is defensive security.</p>
+<a class="cta" href="#featured">Explore my work ↓</a> <a href="resume.html">Résumé ↗</a></div>
+<aside><div class="portrait"><img src="assets/images/kassiis.png" alt="Kassios Lionheart’s black and red lion"><span class="embers" aria-hidden="true"></span></div>
+<button id="motion" type="button" hidden>Pause motion</button></aside></section>
+<section id="featured"><small>01 / Project notebook</small><h2>Selected work</h2>
+<div id="filters" role="group" aria-label="Filter all projects" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Automation</button><button aria-pressed="false">Math</button><button aria-pressed="false">Networking</button><button aria-pressed="false">Security</button><button aria-pressed="false">Systems</button></div>
+<div class="grid"><article id="NetScope" data-category="Networking">
+    <header><h3>NetScope</h3><small>Go</small></header>
+    <h4>What did my network check actually find?</h4>
+    <p>NetScope saves the results in JSON, CSV or plain text so I can compare two runs without digging through terminal history.</p>
+<figure><pre><small>LOCAL FIXTURE   /   SUMMARY</small>
+127.0.0.1       quick
+10 ports        1 open
+<strong>80/tcp          open</strong></pre></figure>
+    <details><summary>Read the case study</summary>
+      <h5>Design choices</h5><p>I wanted a report I could read today and process in a script tomorrow. A bounded worker pool collects results, then a separate exporter handles the file format. A fixed pool limits simultaneous work, though slow responses can keep workers busy.</p>
+      <h5>What I checked</h5><p>Both Go reporting tests passed at 0944265. The panel summarizes the synthetic input from TestExportScanReport. No network was scanned.</p>
+      <h5>Limits</h5><p>A report captures one moment. Timeouts can leave a service’s state uncertain. Use only on systems you own or have permission to check.</p>
+    </details>
+    <a href="https://github.com/kassiis/netscope">Source on GitHub ↗</a>
+    </article>
+<article id="DocInspecter" data-category="Security">
+    <header><h3>DocInspecter</h3><small>Python · Windows beta</small></header>
+    <h4>What if the PDF says more than it shows?</h4>
+    <p>I built an offline reader that points to the exact page and excerpt when extracted text looks suspicious.</p>
+<figure><a href="assets/images/docinspecter.png"><img src="assets/images/docinspecter.png" alt="DocInspecter shows a high priority flag for unpainted text on page one of demo.pdf"></a></figure>
+    <details><summary>Read the case study</summary>
+      <h5>Design choices</h5><p>A PDF can contain text that never appears on screen. I wanted to see the evidence before passing a file to another tool. Tkinter hands the bytes to a separate pypdf worker with Windows resource limits. This adds startup work but keeps the interface responsive.</p>
+      <h5>What I checked</h5><p>The bundled one-page demo produced a High finding for invisible instruction-like text in rendering mode 3. Three tests and eight subtests passed at 723d9b2. Open the screenshot for the full report.</p>
+      <h5>Limits</h5><p>Trusted test files only. The parser has user permissions. An OCR layer can look suspicious and images without a text layer can escape detection.</p>
+    </details>
+    <a href="https://github.com/kassiis/docinspecter">Source on GitHub ↗</a>
+    </article>
+<article id="Passguard" data-category="Security">
+    <header><h3>PassGuard</h3><small>Python · Flask</small></header>
+    <h4>Why does MoonClub7 get a low score?</h4>
+    <p>A fictional example shows how recognizable patterns affect an estimate of password strength.</p>
+<figure><pre><small>POST /api/v1/password/strength</small>
+{"password":"MoonClub7"}
 
-  <!-- Open Graph / Social Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Kassios Lionheart (@kassiis) — Developer Portfolio">
-  <meta property="og:description" content="Software Developer, Cybersecurity Enthusiast, and IT &amp; Network Administration. Featuring NetScope, PassGuard, and public engineering projects.">
-  <meta property="og:image" content="assets/images/lionheart-banner.png">
-  <meta property="og:url" content="https://github.com/kassiis/project-portfolio">
-  <meta name="twitter:card" content="summary_large_image">
+<small>RESPONSE EXCERPT</small>
+"length": 9,
+"patterns_found": ["common"],
+<strong>"rating": "weak"</strong></pre></figure>
+    <details><summary>Read the case study</summary>
+      <h5>Design choices</h5><p>Character variety alone makes some predictable choices look impressive. I split the Flask API from the scoring module so I could test the pattern rules independently. The extra rules make the score easier to explain but depend on dictionary coverage.</p>
+      <h5>What I checked</h5><p>The local Flask test client returned 53.59 bits for the character-based estimate and 30.15 after pattern adjustments. All 89 tests passed at 73fcbba.</p>
+      <h5>Limits</h5><p>These are model estimates. They cannot predict how long a real password will last. This example uses fictional input only.</p>
+    </details>
+    <a href="https://github.com/kassiis/passguard-service">Source on GitHub ↗</a>
+    </article>
+<article id="KeyProxy" data-category="Systems">
+    <header><h3>KeyProxy</h3><small>Python · Windows</small></header>
+    <h4>Can a tool use an API without getting my key?</h4>
+    <p>A local proxy checks each request and adds the provider credential only when forwarding an allowed call.</p>
+<figure><div class="diagram"><span>Local tool · proxy token</span>↓<span>KeyProxy · route + quota</span>↓ &nbsp; ← Windows credential store<span>Provider · authenticated request</span></div></figure>
+    <details><summary>Read the case study</summary>
+      <h5>Design choices</h5><p>I wanted to keep provider keys out of local tool settings. KeyProxy checks the requested method and path, records an attempt in SQLite and attaches the stored key on the way out. Counting before forwarding keeps retries in budget, even when the provider fails.</p>
+      <h5>What I checked</h5><p>All 16 tests passed at c2917ba using fake credentials and loopback services. The suite covers routing, quotas and streamed responses.</p>
+      <h5>Limits</h5><p>The proxy token covers all configured operations. A path rule cannot limit what a permitted request body asks the provider to do.</p>
+    </details>
+    <a href="https://github.com/kassiis/KeyProxy">Source on GitHub ↗</a>
+    </article></div></section>
+<section id="projects"><small>02 / On the side</small><h2>Experiments &amp; coursework</h2>
+<div class="grid"><article id="DZ-Web-Scraper" data-category="Automation">
+    <header><h3>DZ Web Scraper</h3><small>Python · Scrapling</small></header>
+    <h4>From a club timetable to two records</h4>
+    <p>I passed a fictional HTML table directly to the parser. No external site was contacted.</p>
+<figure><pre><small>EXTRACT_TABLES   /   ROWS</small>
+[{"Club":"Robotics","Day":"Tue"},
+ {"Club":"Art","Day":"Fri"}]</pre></figure>
+    <details><summary>Read the case study</summary>
+      <h5>Design choices</h5><p>A table is easy to read in a browser and awkward to reuse in a script. I separate extraction from page retrieval so I can test a layout with a small local fixture.</p>
+      <h5>What I checked</h5><p>The two rows retained their original headers and order. All 24 tests passed at 3e983b0.</p>
+      <h5>Limits</h5><p>This example covers a simple table. Merged cells and changes in layout need separate checks.</p>
+    </details>
+    <a href="https://github.com/kassiis/dz-web-scraper">Source on GitHub ↗</a>
+    </article>
+<article id="Blood-playground" data-category="Systems">
+    <header><h3>Blood-playground</h3><small>Blood</small></header>
+    <h4>Which task can I start next?</h4>
+    <p>A small CLI experiment in dependency graphs, storage and learning a new language.</p>
+<figure><pre><small>EXAMPLE   /   TASK GRAPH</small>
+Write → Review → Publish
+<strong>Ready now     Write</strong></pre></figure>
+    <details><summary>Read the case study</summary>
+      <h5>Design choices</h5><p>I wanted a task list that understands prerequisites. The graph rules live separately from the CLI and storage so they can be checked in memory.</p>
+      <h5>What I checked</h5><p>The test suite includes cycles and multiple prerequisites. In the example, Review waits for Write.</p>
+      <h5>Limits</h5><p>This is a language playground. The example illustrates the rule and uses fictional tasks.</p>
+    </details>
+    <a href="https://github.com/kassiis/Blood-playground">Source on GitHub ↗</a>
+    </article>
+<article id="Fq" data-category="Math">
+    <header><h3>Fq</h3><small>Coursework</small></header>
+    <h4>Finite field polynomials</h4>
+    <p>A small classroom project exploring polynomial arithmetic and mathematical notation.</p>
 
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Kassios Lionheart Home">
-        <span class="brand-mark" aria-hidden="true">&gt;_</span>
-        <span class="brand-name">Kassios Lionheart</span>
-        <span class="brand-handle">@kassiis</span>
-      </a>
-
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Toggle navigation menu"
-      >
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <ul class="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#featured">Featured</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li>
-            <a class="nav-cta" href="https://github.com/kassiis" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="banner-frame">
-          <img
-            src="assets/images/lionheart-banner.png"
-            alt="Lionheart Gamer Tech Banner — Kassios Lionheart technical visual identity"
-            width="2170"
-            height="725"
-            class="banner-img"
-            decoding="async"
-          >
-          <div class="banner-scrim" aria-hidden="true"></div>
-        </div>
-
-        <div class="hero-content">
-          <p class="hero-eyebrow">Software Developer &bull; Cybersecurity Enthusiast &bull; IT &amp; Network Administration</p>
-          <h1 id="hero-title">Kassios Lionheart <span class="handle-muted">(@kassiis)</span></h1>
-          <p class="hero-description">
-            I build practical software, explore cybersecurity and networking, and develop tools that solve real technical problems.
-            My public work spans <strong>Go</strong>, <strong>Python</strong>, automation, system administration, and network diagnostics.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#featured">Explore Featured Work</a>
-            <a class="btn btn-secondary" href="https://github.com/kassiis/netscope" target="_blank" rel="noopener noreferrer">
-              View NetScope on GitHub
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/kassiis" target="_blank" rel="noopener noreferrer">
-              GitHub Profile
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">01 / Overview</p>
-          <h2 id="about-title">About</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-card">
-            <h3>Practical Engineering &amp; Diagnostics</h3>
-            <p>
-              I focus on building reliable, well-tested utilities rather than abstract boilerplate. From concurrent TCP port scanning and
-              subnet discovery in Go to RESTful password security microservices and automated web crawlers in Python, my projects emphasize
-              clean architecture, predictable resource bounds, and verifiable behavior.
-            </p>
-          </div>
-          <div class="about-card">
-            <h3>Cybersecurity, Networking &amp; Continuous Learning</h3>
-            <p>
-              My technical interests center on network diagnostics, applied cryptography (Argon2id, RFC 6238 TOTP, finite fields),
-              host telemetry, and defensive tooling. Alongside public open-source utilities, I maintain private lab systems and
-              ongoing research across intrusion detection and systems administration.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Skills Section -->
-    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">02 / Capabilities</p>
-          <h2 id="skills-title">Technical Skills</h2>
-          <p class="section-subtitle">Technologies demonstrated across public repositories and documented systems.</p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card">
-            <h3>Programming Languages</h3>
-            <ul class="tag-list">
-              <li class="tag">Go (1.22+)</li>
-              <li class="tag">Python 3</li>
-              <li class="tag">JavaScript (ES6+)</li>
-              <li class="tag">HTML5 &amp; CSS3</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Networking &amp; Diagnostics</h3>
-            <ul class="tag-list">
-              <li class="tag">TCP/IP Probing</li>
-              <li class="tag">CIDR &amp; Subnet Discovery</li>
-              <li class="tag">Reverse DNS &amp; ARP</li>
-              <li class="tag">Banner Inspection</li>
-              <li class="tag">DNS Records (NS/MX/PTR)</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Cybersecurity &amp; Cryptography</h3>
-            <ul class="tag-list">
-              <li class="tag">Argon2id KDF</li>
-              <li class="tag">RFC 6238 TOTP / HOTP</li>
-              <li class="tag">HIBP k-Anonymity</li>
-              <li class="tag">Entropy Evaluation</li>
-              <li class="tag">Finite Fields (Fq)</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Frameworks &amp; Libraries</h3>
-            <ul class="tag-list">
-              <li class="tag">Flask (REST APIs)</li>
-              <li class="tag">Scrapling</li>
-              <li class="tag">Go Standard Library</li>
-              <li class="tag">Requests &amp; Sockets</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Development &amp; Testing</h3>
-            <ul class="tag-list">
-              <li class="tag">Git &amp; GitHub</li>
-              <li class="tag">GitHub Actions CI</li>
-              <li class="tag">go test &amp; go vet</li>
-              <li class="tag">pytest &amp; unittest</li>
-            </ul>
-          </article>
-
-          <article class="skill-card">
-            <h3>Automation &amp; Formats</h3>
-            <ul class="tag-list">
-              <li class="tag">CLI Tooling</li>
-              <li class="tag">Web Crawling</li>
-              <li class="tag">JSON / CSV / TXT</li>
-              <li class="tag">Markdown Docs</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects Section -->
-    <section class="section" id="featured" aria-labelledby="featured-title">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">03 / Highlights</p>
-          <h2 id="featured-title">Featured Projects</h2>
-          <p class="section-subtitle">Selected public repositories showcasing systems, security, and automation engineering.</p>
-        </div>
-
-        <div id="featured-grid" class="featured-grid" aria-live="polite">
-          <!-- Populated by js/app.js with static fallback -->
-        </div>
-      </div>
-    </section>
-
-    <!-- All Public Projects Section -->
-    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-header projects-header-row">
-          <div>
-            <p class="section-kicker">04 / Repositories</p>
-            <h2 id="projects-title">Public Projects</h2>
-            <p class="section-subtitle">Explore public repositories by domain. Private repositories are excluded for security.</p>
-          </div>
-          <div class="sync-badge" id="sync-status" aria-live="polite">
-            Loaded from local manifest
-          </div>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn active" type="button" data-filter="All">All</button>
-          <button class="filter-btn" type="button" data-filter="Networking">Networking</button>
-          <button class="filter-btn" type="button" data-filter="Cybersecurity">Cybersecurity</button>
-          <button class="filter-btn" type="button" data-filter="Automation">Automation</button>
-          <button class="filter-btn" type="button" data-filter="Cryptography">Cryptography</button>
-        </div>
-
-        <div id="projects-grid" class="projects-grid" aria-live="polite">
-          <!-- Populated by js/app.js -->
-        </div>
-
-        <div class="private-notice" role="note">
-          <h3>Private &amp; Proprietary Systems</h3>
-          <p>
-            Additional private projects—including Linux kernel telemetry tooling, intrusion detection studies, and domain-specific
-            applications—are maintained in private repositories. Sanitized architectural overviews are available in the
-            <a href="README.md">portfolio documentation</a> or upon request.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">05 / Connect</p>
-          <h2 id="contact-title">GitHub &amp; Contact</h2>
-          <p class="section-subtitle">Connect via GitHub to review source code, issues, and technical documentation.</p>
-        </div>
-
-        <div class="contact-panel">
-          <div class="contact-info">
-            <h3>Kassios Lionheart (@kassiis)</h3>
-            <p>Open to technical collaboration, cybersecurity tooling discussions, and software engineering opportunities.</p>
-          </div>
-          <div class="contact-links">
-            <a class="btn btn-primary" href="https://github.com/kassiis" target="_blank" rel="noopener noreferrer">
-              github.com/kassiis
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/kassiis/project-portfolio" target="_blank" rel="noopener noreferrer">
-              Portfolio Repository
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="current-year">2026</span> Kassios Lionheart (<a href="https://github.com/kassiis" target="_blank" rel="noopener noreferrer">@kassiis</a>)</p>
-      <p class="footer-note">Built with semantic HTML, CSS, and vanilla JS &bull; Public repositories only</p>
-    </div>
-  </footer>
-
-  <script src="js/app.js" defer></script>
-</body>
-</html>
+    <details><summary>Read the case study</summary>
+      <h5>Design choices</h5><p>I used a browser page to make the steps of a classroom exercise easier to revisit.</p>
+      <h5>What I checked</h5><p>The repository contains a page and accompanying notes.</p>
+      <h5>Limits</h5><p>An educational exercise only.</p>
+    </details>
+    <a href="https://github.com/kassiis/Fq">Source on GitHub ↗</a>
+    </article></div></section>
+<a class="spotlight" href="private.html"><span><small>Inside the private repos</small><strong>Replay a telemetry test, open a chapter and compare six clustering methods.</strong></span><span aria-hidden="true">↗</span></a>
+<section id="terminal" hidden><small>Interactive tour</small><h2>Take a shortcut</h2>
+<p>Type a command or tap one below. This little terminal only explores the portfolio.</p>
+<div class="console">
+<div class="titlebar"><span aria-hidden="true">● ● ●</span> kassiis / portfolio</div>
+<div id="history" role="log" aria-label="Terminal responses" tabindex="0"></div>
+<form id="prompt"><label for="command">kassiis:~$</label>
+<input id="command" maxlength="48" placeholder="try help" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button type="submit">Run ↵</button></form></div>
+<div id="shortcuts" role="group" aria-label="Run a command"></div></section>
+<section id="skills"><small>03 / Toolkit</small><h2>What I use</h2>
+<p><b>Go</b> for concurrent work and network reports. <b>Python</b> for Flask APIs, document inspection and data extraction. <b>JavaScript, HTML and CSS</b> for the page you’re reading.</p>
+<p>I check my work with Go tests, pytest and unittest. I’m currently exploring dependency graphs in Blood.</p></section>
+<section id="notes"><small>04 / Field notes</small><h2>Lab Notes</h2>
+<details><summary>01 &nbsp; The line a PDF never drew</summary>
+<p>My sample PDF has two lines. Open it in a viewer and you’ll see one. A text extractor can read both because the second line uses rendering mode 3, which leaves the letters unpainted.</p>
+<p>That’s also how a searchable scan can keep its original appearance. If I flagged every invisible line as dangerous, a perfectly ordinary scanned page could set off the alarm. So I show the page, the wording and the rendering clue together. The reader gets to judge the context.</p>
+<a href="#DocInspecter">Compare the two views ↑</a></details>
+<details><summary>02 &nbsp; The request that failed still counted</summary>
+<p>Imagine a tool with one request left today. It sends the request and the connection drops before a response arrives. Did the provider do the work? From here, I can’t tell.</p>
+<p>KeyProxy records the attempt before forwarding. That means a failure can use the last slot. I accepted that trade-off because a tool that retries automatically could otherwise send a string of requests while its counter stayed at zero.</p>
+<a href="#KeyProxy">Follow a request ↑</a></details>
+<details><summary>03 &nbsp; Seven readings, four slots</summary>
+<p>Picture four slots filled with readings 1, 2, 3 and 4. Reading 5 replaces the first one. The physical order is now 5, 2, 3, 4. Plot that directly and the graph runs backward for a step.</p>
+<p>The trick is to start reading at the oldest remaining entry. After seven writes, I expect 4, 5, 6, 7. Checking that sequence catches a mistake that a simple count of four would miss.</p>
+<a href="private.html#lab">Replay the test ↗</a></details></section>
+<section id="story"><small>05 / My journey</small><h2>Beyond the Code</h2>
+<div class="journey"><div><p>I’m Kassios, a cybersecurity student and software developer. I like finding the small detail that explains a big surprise. How can a page look blank and still have something to say?</p>
+</div>
+<ol><li><strong>Foundations</strong>Exploring polynomial arithmetic in <a href="#Fq">Fq</a>.</li>
+<li><strong>Practical tools</strong>Turning tables into reusable data with <a href="#DZ-Web-Scraper">Python</a>.</li>
+<li><strong>Defensive security</strong>Making hidden PDF text visible in <a href="#DocInspecter">DocInspecter</a>.</li>
+<li><strong>Systems</strong>Keeping telemetry history bounded in <a href="private.html#lab">Go</a>.</li>
+<li><strong>Exploring now</strong>Working out which task can start next in <a href="#Blood-playground">Blood</a>.</li></ol></div></section>
+<section id="contact"><small>06 / Contact</small><h2>What are you building?</h2>
+<p>Have an idea for a tool, a question about a project or an opportunity to collaborate?</p>
+<a class="cta" href="mailto:kassioslionheart@gmail.com">Email Kassios ↗</a> <a href="https://github.com/kassiis">GitHub ↗</a></section>
+<section id="klodios" aria-label="Klodios">
+  <figure><figcaption>the map of my world</figcaption>
+    <a href="assets/images/klodios-atlas.svg" aria-label="Open the map of my world"><img src="assets/images/klodios-atlas.svg" alt="the map of my world" width="800" height="680" loading="lazy"></a>
+  </figure>
+  <figure><figcaption>the Lionheart bloodline</figcaption>
+    <a href="assets/images/lionheart-tree.svg" aria-label="Open the Lionheart bloodline"><img src="assets/images/lionheart-tree.svg" alt="the Lionheart bloodline" width="800" height="680" loading="lazy"></a>
+  </figure>
+</section>
+</main><footer>Kassios Lionheart &nbsp; · &nbsp; <a href="#about">Back to top ↑</a></footer></body></html>

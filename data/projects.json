@@ -6,90 +6,106 @@
       "name": "NetScope",
       "repo": "netscope",
       "category": "Networking",
-      "featured": true,
       "language": "Go",
-      "description": "Lightweight, concurrent network discovery and TCP port scanning utility written in Go with bounded worker pools, context-aware cancellation, host discovery, safe banner collection, and JSON/CSV/TXT reporting.",
-      "highlights": [
-        "Bounded worker-pool TCP scanner with quick, full (1-1024), and custom port profiles",
-        "IPv4 single host, CIDR subnet, and IP range discovery with reverse DNS & ARP MAC lookup",
-        "Structured JSON, CSV, and TXT export with graceful SIGINT/SIGTERM cancellation"
-      ],
-      "tags": ["Go", "Networking", "TCP Scanner", "Host Discovery", "CLI", "CI"],
-      "url": "https://github.com/kassiis/netscope",
-      "docsUrl": "projects/NetScope.md",
-      "updatedAt": "2026-12-21"
+      "title": "What did my network check actually find?",
+      "description": "NetScope saves the results in JSON, CSV or plain text so I can compare two runs without digging through terminal history.",
+      "demo": "<pre><small>LOCAL FIXTURE   /   SUMMARY</small>\n127.0.0.1       quick\n10 ports        1 open\n<strong>80/tcp          open</strong></pre>",
+      "design": "I wanted a report I could read today and process in a script tomorrow. A bounded worker pool collects results, then a separate exporter handles the file format. A fixed pool limits simultaneous work, though slow responses can keep workers busy.",
+      "validation": "Both Go reporting tests passed at 0944265. The panel summarizes the synthetic input from TestExportScanReport. No network was scanned.",
+      "limits": "A report captures one moment. Timeouts can leave a service’s state uncertain. Use only on systems you own or have permission to check.",
+      "slug": "NetScope",
+      "featured": true,
+      "url": "https://github.com/kassiis/netscope"
     },
     {
       "name": "DocInspecter",
       "repo": "docinspecter",
-      "category": "Cybersecurity",
-      "featured": false,
-      "language": "Python",
-      "description": "Offline Windows utility that flags concealed PDF text and possible prompt injection with page numbers and excerpts.",
-      "highlights": [
-        "Checks text size, fill color, rendering mode and page bounds",
-        "Flags instruction-like wording and selected PDF actions",
-        "Beta for trusted samples only. The parser runs with user permissions."
-      ],
-      "tags": [
-        "Python",
-        "Windows",
-        "PDF",
-        "Tkinter"
-      ],
-      "url": "https://github.com/kassiis/docinspecter",
-      "docsUrl": "projects/DocInspecter.md",
-      "updatedAt": "2026-12-26"
+      "category": "Security",
+      "language": "Python · Windows beta",
+      "title": "What if the PDF says more than it shows?",
+      "description": "I built an offline reader that points to the exact page and excerpt when extracted text looks suspicious.",
+      "demo": "<a href=\"assets/images/docinspecter.png\"><img src=\"assets/images/docinspecter.png\" alt=\"DocInspecter shows a high priority flag for unpainted text on page one of demo.pdf\"></a>",
+      "design": "A PDF can contain text that never appears on screen. I wanted to see the evidence before passing a file to another tool. Tkinter hands the bytes to a separate pypdf worker with Windows resource limits. This adds startup work but keeps the interface responsive.",
+      "validation": "The bundled one-page demo produced a High finding for invisible instruction-like text in rendering mode 3. Three tests and eight subtests passed at 723d9b2. Open the screenshot for the full report.",
+      "limits": "Trusted test files only. The parser has user permissions. An OCR layer can look suspicious and images without a text layer can escape detection.",
+      "slug": "DocInspecter",
+      "featured": true,
+      "url": "https://github.com/kassiis/docinspecter"
     },
     {
       "name": "PassGuard",
       "repo": "passguard-service",
-      "category": "Cybersecurity",
+      "category": "Security",
+      "language": "Python · Flask",
+      "title": "Why does MoonClub7 get a low score?",
+      "description": "A fictional example shows how recognizable patterns affect an estimate of password strength.",
+      "demo": "<pre><small>POST /api/v1/password/strength</small>\n{\"password\":\"MoonClub7\"}\n\n<small>RESPONSE EXCERPT</small>\n\"length\": 9,\n\"patterns_found\": [\"common\"],\n<strong>\"rating\": \"weak\"</strong></pre>",
+      "design": "Character variety alone makes some predictable choices look impressive. I split the Flask API from the scoring module so I could test the pattern rules independently. The extra rules make the score easier to explain but depend on dictionary coverage.",
+      "validation": "The local Flask test client returned 53.59 bits for the character-based estimate and 30.15 after pattern adjustments. All 89 tests passed at 73fcbba.",
+      "limits": "These are model estimates. They cannot predict how long a real password will last. This example uses fictional input only.",
+      "slug": "Passguard",
       "featured": true,
-      "language": "Python",
-      "description": "Modular password security microservice and REST API providing entropy analysis, CSPRNG password & EFF Diceware generation, RFC 6238 TOTP 2FA, Argon2id hashing, and HIBP k-anonymity breach screening.",
-      "highlights": [
-        "Dual naive & dynamic-programming effective entropy evaluation against pattern/dictionary attacks",
-        "RFC 6238 TOTP & RFC 4226 HOTP with replay protection and otpauth:// provisioning URIs",
-        "HIBP k-anonymity 5-char SHA-1 prefix screening and OWASP-aligned Argon2id hashing"
-      ],
-      "tags": ["Python", "Flask", "Argon2id", "TOTP", "Cybersecurity", "REST API"],
-      "url": "https://github.com/kassiis/passguard-service",
-      "docsUrl": "projects/Passguard.md",
-      "updatedAt": "2026-11-20"
+      "url": "https://github.com/kassiis/passguard-service"
     },
     {
-      "name": "Algerian Web Scraper & Crawler",
+      "name": "KeyProxy",
+      "repo": "KeyProxy",
+      "category": "Systems",
+      "language": "Python · Windows",
+      "title": "Can a tool use an API without getting my key?",
+      "description": "A local proxy checks each request and adds the provider credential only when forwarding an allowed call.",
+      "demo": "<div class=\"diagram\"><span>Local tool · proxy token</span>↓<span>KeyProxy · route + quota</span>↓ &nbsp; ← Windows credential store<span>Provider · authenticated request</span></div>",
+      "design": "I wanted to keep provider keys out of local tool settings. KeyProxy checks the requested method and path, records an attempt in SQLite and attaches the stored key on the way out. Counting before forwarding keeps retries in budget, even when the provider fails.",
+      "validation": "All 16 tests passed at c2917ba using fake credentials and loopback services. The suite covers routing, quotas and streamed responses.",
+      "limits": "The proxy token covers all configured operations. A path rule cannot limit what a permitted request body asks the provider to do.",
+      "slug": "KeyProxy",
+      "featured": true,
+      "url": "https://github.com/kassiis/KeyProxy"
+    },
+    {
+      "name": "DZ Web Scraper",
       "repo": "dz-web-scraper",
       "category": "Automation",
-      "featured": true,
-      "language": "Python",
-      "description": "High-performance Python data extraction engine and autonomous crawler powered by Scrapling, featuring cycle detection, structured table parsing, and .dz ccTLD, DNS, and telephony verification.",
-      "highlights": [
-        "Domain-bounded multi-page crawling with depth limits, politeness delays, and cycle prevention",
-        "CSS & XPath extraction with structured JSON, Markdown, and text serialization",
-        "Algerian .dz DNS record verification (NS, MX, PTR) and registry/number validation"
-      ],
-      "tags": ["Python", "Scrapling", "Web Crawling", "DNS", "Automation", "CLI"],
-      "url": "https://github.com/kassiis/dz-web-scraper",
-      "docsUrl": "projects/DZ-Web-Scraper.md",
-      "updatedAt": "2026-11-25"
+      "language": "Python · Scrapling",
+      "title": "From a club timetable to two records",
+      "description": "I passed a fictional HTML table directly to the parser. No external site was contacted.",
+      "demo": "<pre><small>EXTRACT_TABLES   /   ROWS</small>\n[{\"Club\":\"Robotics\",\"Day\":\"Tue\"},\n {\"Club\":\"Art\",\"Day\":\"Fri\"}]</pre>",
+      "design": "A table is easy to read in a browser and awkward to reuse in a script. I separate extraction from page retrieval so I can test a layout with a small local fixture.",
+      "validation": "The two rows retained their original headers and order. All 24 tests passed at 3e983b0.",
+      "limits": "This example covers a simple table. Merged cells and changes in layout need separate checks.",
+      "slug": "DZ-Web-Scraper",
+      "featured": false,
+      "url": "https://github.com/kassiis/dz-web-scraper"
     },
     {
-      "name": "Fq — Finite Field Polynomials",
-      "repo": "Fq",
-      "category": "Cryptography",
+      "name": "Blood-playground",
+      "repo": "Blood-playground",
+      "category": "Systems",
+      "language": "Blood",
+      "title": "Which task can I start next?",
+      "description": "A small CLI experiment in dependency graphs, storage and learning a new language.",
+      "demo": "<pre><small>EXAMPLE   /   TASK GRAPH</small>\nWrite → Review → Publish\n<strong>Ready now     Write</strong></pre>",
+      "design": "I wanted a task list that understands prerequisites. The graph rules live separately from the CLI and storage so they can be checked in memory.",
+      "validation": "The test suite includes cycles and multiple prerequisites. In the example, Review waits for Write.",
+      "limits": "This is a language playground. The example illustrates the rule and uses fictional tasks.",
+      "slug": "Blood-playground",
       "featured": false,
-      "language": "Python",
-      "description": "Practical implementation of finite field polynomials (Fq) in Python exploring algebraic structures and their foundational role in modern cryptography.",
-      "highlights": [
-        "Finite field polynomial construction and arithmetic operations",
-        "Focused on cryptographic foundations and educational clarity"
-      ],
-      "tags": ["Python", "HTML", "Cryptography", "Finite Fields"],
-      "url": "https://github.com/kassiis/Fq",
-      "docsUrl": "projects/Fq.md",
-      "updatedAt": "2025-11-16"
+      "url": "https://github.com/kassiis/Blood-playground"
+    },
+    {
+      "name": "Fq",
+      "repo": "Fq",
+      "category": "Math",
+      "language": "Coursework",
+      "title": "Finite field polynomials",
+      "description": "A small classroom project exploring polynomial arithmetic and mathematical notation.",
+      "demo": "",
+      "design": "I used a browser page to make the steps of a classroom exercise easier to revisit.",
+      "validation": "The repository contains a page and accompanying notes.",
+      "limits": "An educational exercise only.",
+      "slug": "Fq",
+      "featured": false,
+      "url": "https://github.com/kassiis/Fq"
     }
   ]
 }
